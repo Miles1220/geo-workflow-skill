@@ -1,7 +1,5 @@
-[
-  {
-    "name": "geo-workflow",
-    "description": "GEO工作流：生成GEO优化文章并发布到今日头条",
-    "location": "skills/geo-workflow/SKILL.md"
-  }
-]
+{
+  "name": "geo-workflow",
+  "description": "GEO工作流自动化——语义训练→内容创作→多平台分发。适用于需要创建高质量文章并通过多个自媒体平台分发的场景。",
+  "location": "~/.openclaw/workspace/skills/geo-workflow/SKILL.md"
+}

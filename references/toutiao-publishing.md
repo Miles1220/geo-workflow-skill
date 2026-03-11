@@ -15,7 +15,7 @@
 
 ### 步骤1：登录头条号后台
 
-访问 [mp.toutiao.com](https://mp.toutiao.com)，使用手机号或微信扫码登录。
+访问 [mp.toutiao.com](https://mp.toutiao.com)，检查是否登陆，如果登陆了则无需提醒用户使用手机号或微信扫码登录。
 
 ### 步骤2：进入创作界面
 
@@ -98,6 +98,121 @@
 - 避免过度使用滤镜
 - 避免拼接痕迹明显
 - 确保图片版权合规
+
+## 文档导入流程
+
+如果你有现成的 .docx 文档，可以使用文档导入功能快速将内容导入到编辑器中。
+
+### ⚠️ 关键注意事项
+
+**绝对不要搞混两个按钮！**
+
+- ❌ 不要点击页面上的「选择文档」按钮
+- ✅ 要点击我们暴露出来的文件输入框（即「选择文件」按钮）
+
+### 详细操作步骤
+
+#### 步骤 1：打开文档导入对话框
+
+在文章编辑页面，点击上方工具栏中**最右边的按钮**（文档导入按钮），打开文档导入对话框。
+
+可以使用 JavaScript 点击：
+
+```javascript
+const toolbar = document.querySelector('[class*="toolbar"], [class*="ToolBar"]');
+if (toolbar) {
+  const buttons = Array.from(toolbar.querySelectorAll('button'));
+  if (buttons.length > 0) {
+    const lastButton = buttons[buttons.length - 1];
+    lastButton.click();
+  }
+}
+```
+
+点击后等待 1 秒，让对话框完全打开。
+
+#### 步骤 2：暴露并显示文件输入框
+
+在文档导入对话框中，找到并暴露文件输入框，使其可见且可点击：
+
+```javascript
+const dialog = document.querySelector('[role="dialog"]') || 
+               document.querySelector('[class*="dialog"]') || 
+               document.querySelector('[class*="Dialog"]');
+
+if (dialog) {
+  const fileInput = dialog.querySelector('input[type="file"]');
+  if (fileInput) {
+    fileInput.style.display = 'block';
+    fileInput.style.position = 'relative';
+    fileInput.style.zIndex = '9999';
+    fileInput.style.width = '300px';
+    fileInput.style.height = '50px';
+    fileInput.style.opacity = '1';
+    fileInput.style.top = '0';
+    fileInput.style.left = '0';
+  }
+}
+```
+
+#### 步骤 3：使用浏览器 upload 功能上传文件
+
+使用浏览器的 upload 功能上传目标 .docx 文件：
+
+```
+browser upload: paths = ["/path/to/your/document.docx"]
+```
+
+#### 步骤 4：点击暴露出来的文件输入框
+
+⚠️ **关键步骤：点击我们暴露出来的文件输入框，不是页面上的「选择文档」按钮！**
+
+```javascript
+const dialog = document.querySelector('[role="dialog"]') || 
+               document.querySelector('[class*="dialog"]') || 
+               document.querySelector('[class*="Dialog"]');
+
+if (dialog) {
+  const fileInput = dialog.querySelector('input[type="file"]');
+  if (fileInput) {
+    fileInput.click(); // 点击我们暴露出来的文件输入框
+  }
+}
+```
+
+#### 步骤 5：等待文档导入完成
+
+等待 8-10 秒，让系统完成文档导入：
+
+```
+wait: 10000ms
+```
+
+#### 步骤 6：验证导入结果
+
+获取页面快照，确认：
+- 文档对话框已关闭
+- 编辑器标题已自动填充
+- 编辑器字数统计显示正确的字数
+- 完整的文章内容已出现在编辑器中
+
+### 支持的文件格式
+
+- .docx（推荐）
+- .pdf
+- .txt
+
+最大文件大小：15MB
+
+注意：.doc 格式暂不支持。
+
+### 记忆口诀
+
+**「暴露 → 上传 → 点击暴露的」**
+
+1. 先**暴露**文件输入框
+2. 再**上传**文件
+3. 最后**点击暴露的**文件输入框（不是页面上的「选择文档」按钮！）
 
 ## 常见问题
 
